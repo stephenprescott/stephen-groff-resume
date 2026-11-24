@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé · Stephen Groff</title>
+<meta name="description" content="Stephen Groff, Senior BI Developer: Semantic models, executive reporting and AI-enabled analytics in healthcare and manufacturing">
+<style>
+/* Quiet Navy: greyscale sans layout with navy as the single accent.
+   Navy (#1f3a5f, 11.6:1 on white) only on lead-in marker squares, links, the active jump marker
+   and Download PDF. Steel blue (#4a6b8a, 5.6:1 on white, 5.3:1 on #f6f7f9) only for dates and meta.
+   Lead-in text stays semibold ink. Everything else is neutral grey. */
+
+:root {
+  --ground: #ffffff;
+  --panel: #f6f7f9;
+  --ink: #111827;
+  --body: #374151;
+  --muted: #4b5563;
+  --rule: #e5e7eb;
+  --rule-strong: #d1d5db;
+  --accent: #1f3a5f;      /* navy: the single accent */
+  --accent-hover: #142a47;
+  --steel: #4a6b8a;       /* dates and meta only */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: rgba(31,58,95,.4); }
+a:hover { text-decoration-color: currentColor; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; letter-spacing: -.015em; }
+ul { margin: 0; padding: 0; }
+
+/* Stripe motif */
+.stripes { display: flex; height: 3px; }
+.stripes span { flex: 1; }
+
+/* Site nav */
+.site-nav { border-bottom: 1px solid var(--rule); background: var(--ground); }
+.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { font: 600 17px/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+/* Wider outer margins on large screens; main column text stays at ~620px+ */
+@media (min-width: 1100px) { .wrap { padding-left: 40px; padding-right: 40px; } }
+@media (min-width: 1280px) { .wrap { max-width: 1100px; padding-left: 60px; padding-right: 60px; } }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; padding-top: 40px; padding-bottom: 64px; }
+
+/* Sidebar: a soft grey panel */
+.sidebar {
+  position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 24px 22px 26px; scrollbar-width: thin;
+}
+.eyebrow { font: 600 11.5px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.name { font-size: 32px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; }
+.headline { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.headline strong { color: var(--ink); font-weight: 600; display: block; font-size: 15.5px; letter-spacing: -.01em; margin-bottom: 2px; }
+.contact { list-style: none; margin: 20px 0 0; font-size: 14px; display: grid; gap: 7px; }
+.contact li { display: flex; gap: 10px; align-items: center; }
+.contact svg { flex: none; width: 15px; height: 15px; stroke: var(--muted); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--accent); text-decoration: underline; }
+.btn-pdf {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+  padding: 10px 16px; border-radius: 8px; box-shadow: 0 1px 2px rgba(17,24,39,.12);
+}
+.btn-pdf:hover { background: var(--accent-hover); color: #fff; }
+.btn-pdf svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.side-block { border-top: 1px solid var(--rule-strong); margin-top: 22px; padding-top: 18px; }
+.jump { list-style: none; display: grid; gap: 2px; font-size: 14px; }
+.jump a { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; padding: 3px 0; }
+.jump a::before { content: ""; width: 10px; height: 2px; border-radius: 1px; background: var(--rule-strong); transition: width .15s, background .15s; }
+.jump a:hover::before, .jump a.active::before { width: 18px; background: var(--accent); }
+.jump a.active { font-weight: 600; }
+
+/* Skills: compact pill tags. The " · " separators stay in the text (copy/paste, screen readers) at zero size. */
+.skills { display: grid; gap: 14px; }
+.skills h3 { font: 600 12.5px/1.3 var(--sans); letter-spacing: -.005em; color: var(--ink); margin-bottom: 6px; }
+.skills p { margin: 0; font-size: 0; line-height: 0; }
+.skills .tag {
+  display: inline-block; max-width: 100%; vertical-align: top;
+  margin: 0 4px 5px 0; padding: 3px 9px;
+  font: 500 12px/1.35 var(--sans); color: var(--body);
+  background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+}
+.side-list { list-style: none; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.side-list strong { color: var(--ink); font-weight: 600; }
+
+/* Main */
+.main section + section { margin-top: 56px; }
+.sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.sec-head h2 { font-size: 21px; font-weight: 650; letter-spacing: -.025em; }
+.sec-head::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.summary p { margin: 0; font-size: 18px; line-height: 1.65; color: #1f2937; letter-spacing: -.005em; }
+.stats {
+  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 28px;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); overflow: hidden;
+}
+.stats li { padding: 14px 16px; }
+.stats li + li { border-left: 1px solid var(--rule); }
+.stats b { display: block; font-size: 26px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 5px; }
+
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.project {
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 2px 8px rgba(17,24,39,.03);
+}
+.project.wide { grid-column: 1 / -1; }
+.project header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.project h3 { font-size: 18px; letter-spacing: -.02em; }
+.project h3 a { color: var(--ink); text-decoration: none; }
+.project h3 a:hover { color: var(--accent); text-decoration: underline; }
+.project .meta { font-size: 12.5px; font-weight: 500; color: var(--steel); }
+.project .more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.project .more:hover { text-decoration: underline; }
+
+/* Bullets: a small accent square is the lead-in's left marker; lead-in in semibold ink, rest in body grey */
+.project ul, .role ul { list-style: none; display: grid; }
+.project ul { gap: 8px; font-size: 15px; }
+.role ul { gap: 8px; font-size: 15.5px; }
+.project li, .role li, .earlier p { position: relative; padding-left: 18px; color: var(--body); }
+.project li::before, .role li::before, .earlier p::before {
+  content: ""; position: absolute; left: 1px; top: .66em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent);
+}
+/* Emphasis rule (3C): every bullet opens with a short lead-in, nothing else bold */
+.lead { font-weight: 600; color: var(--ink); }
+
+.role { padding: 4px 0 24px; }
+.role + .role { border-top: 1px solid var(--rule); padding-top: 24px; }
+.role-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 24px; align-items: baseline; margin-bottom: 12px; }
+.role-head h3 { font-size: 17.5px; line-height: 1.35; letter-spacing: -.02em; }
+.role-head .org { text-align: right; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.role-head .where { font-size: 13.5px; color: var(--muted); }
+.role-head .dates { text-align: right; font-size: 13.5px; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.earlier { list-style: none; display: grid; gap: 18px; }
+.earlier li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; }
+.earlier h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; }
+.earlier .org { color: var(--muted); font-size: 13.5px; }
+.earlier .dates { font-size: 13.5px; color: var(--steel); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.earlier p { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--rule); background: var(--panel); }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 28px; font-size: 14px; color: var(--muted); }
+.site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 40px; padding-top: 28px; }
+  .sidebar { position: static; max-height: none; overflow: visible; }
+  .side-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .sidebar { padding: 20px 18px 22px; }
+  .name { font-size: 28px; }
+  .side-block { margin-top: 18px; padding-top: 14px; }
+  .side-cols { display: block; }
+  .jump { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .summary p { font-size: 16.5px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats li { padding: 12px 14px; }
+  .stats li + li { border-left: 0; }
+  .stats li:nth-child(even) { border-left: 1px solid var(--rule); }
+  .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .stats b { font-size: 22px; }
+  .main section + section { margin-top: 44px; }
+  .role-head { grid-template-columns: 1fr; }
+  .role-head .org, .role-head .dates { text-align: left; }
+  .role-head .org { order: 2; }
+  .role-head .dates { order: 3; }
+  .role-head .where { order: 4; }
+  .role ul { font-size: 15px; }
+  .earlier li { grid-template-columns: 1fr; }
+  .earlier .dates { text-align: left; }
+  .project { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  @page { size: Letter; margin: 0.45in 0.5in; }
+  .site-nav, .site-footer, .btn-pdf, .jump-block, .project .more { display: none; }
+  body { padding: 0; font-size: 10pt; line-height: 1.45; }
+  .wrap { max-width: none; padding: 0; }
+  /* One column: name and contact, then the main column, then skills/training/education. */
+  .layout { display: flex; flex-direction: column; padding: 0; gap: 0; }
+  .sidebar { display: contents; }
+  .sidebar > .eyebrow { display: none; }
+  .contact { padding-bottom: 10pt; border-bottom: 1px solid var(--rule-strong); margin-bottom: 12pt; }
+  .main { order: 1; }
+  .side-cols { order: 2; margin-top: 14pt; }
+  .stats { display: none; }
+  .name { font-size: 22pt; }
+  .contact { display: flex; flex-wrap: wrap; gap: 3pt 14pt; margin-top: 8pt; font-size: 9pt; }
+  .side-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 20pt; }
+  .side-block { margin-top: 10pt; padding-top: 8pt; }
+  .skills { gap: 6pt; }
+  /* Skills print as plain " · " lists instead of pills. */
+  .skills p { font-size: 8.5pt; line-height: 1.4; color: var(--body); }
+  .skills .tag { display: inline; padding: 0; margin: 0; border: 0; background: none; font-size: 8.5pt; }
+  .skills h3 { margin-bottom: 1pt; font-size: 9pt; }
+  .side-list { font-size: 8.5pt; gap: 4pt; }
+  .main section + section { margin-top: 16pt; }
+  .sec-head { margin-bottom: 8pt; }
+  .sec-head h2 { font-size: 13pt; }
+  .summary p { font-size: 10.5pt; line-height: 1.5; }
+  .stats { margin-top: 10pt; }
+  .stats li { padding: 6pt 9pt; }
+  .stats b { font-size: 15pt; }
+  .stats span { font-size: 8pt; margin-top: 2pt; }
+  .project { box-shadow: none; padding: 10pt 12pt; }
+  .project ul, .role ul { gap: 4pt; font-size: 9.5pt; }
+  .role { padding: 2pt 0 10pt; }
+  .role + .role { padding-top: 10pt; }
+  .role-head { margin-bottom: 5pt; break-after: avoid; }
+  .role li, .project li, .sec-head { break-inside: avoid; }
+  .sec-head { break-after: avoid; }
+  .role-head h3 { font-size: 11pt; }
+  .earlier { gap: 8pt; }
+  .earlier li { break-inside: avoid; }
+  .earlier p { font-size: 9.5pt; margin-top: 3pt; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <div class="stripes" aria-hidden="true">
+    <span style="background:#08306b"></span><span style="background:#08519c"></span><span style="background:#2171b5"></span><span style="background:#4292c6"></span><span style="background:#6baed6"></span><span style="background:#9ecae1"></span><span style="background:#c6dbef"></span><span style="background:#fcbba1"></span><span style="background:#fc9272"></span><span style="background:#fb6a4a"></span><span style="background:#ef3b2c"></span><span style="background:#cb181d"></span><span style="background:#a50f15"></span><span style="background:#67000d"></span>
+  </div>
+  <div class="wrap">
+    <span class="brand">Stephen Groff</span>
+  </div>
+</header>
+
+<div class="wrap layout">
+
+  <!-- Sidebar profile -->
+  <aside class="sidebar" aria-label="Profile">
+    <p class="eyebrow">Résumé</p>
+    <h1 class="name">Stephen Groff</h1>
+    <p class="headline"><strong>Senior BI Developer</strong>Semantic models, executive reporting and AI-enabled analytics in healthcare and manufacturing</p>
+
+    <ul class="contact" aria-label="Contact">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Minneapolis–Saint Paul</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+16513007201">651-300-7201</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:groff.stephen@gmail.com">groff.stephen@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/in/groffstephen">linkedin.com/in/groffstephen</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://stephenprescott.github.io/">stephenprescott.github.io</a></li>
+    </ul>
+
+    <a class="btn-pdf" href="stephen-groff-resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+
+    <nav class="side-block jump-block" aria-label="Jump to section">
+      <p class="eyebrow">Jump to</p>
+      <ul class="jump">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#projects">Selected projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#earlier">Earlier career</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#training">Training &amp; education</a></li>
+      </ul>
+    </nav>
+
+    <div class="side-cols">
+      <section class="side-block" id="skills" aria-labelledby="skills-h">
+        <h2 class="eyebrow" id="skills-h">Skills</h2>
+        <div class="skills">
+          <div><h3>BI and analytics</h3><p><span class="tag">Power BI</span> · <span class="tag">Tableau</span> · <span class="tag">Sigma</span> · <span class="tag">DAX</span> · <span class="tag">M (Power Query)</span> · <span class="tag">Semantic Modeling</span> · <span class="tag">Self-Service Analytics</span> · <span class="tag">Executive Dashboards</span> · <span class="tag">KPI Standardization</span></p></div>
+          <div><h3>Data engineering</h3><p><span class="tag">SQL Server (SSMS)</span> · <span class="tag">Data Modeling</span> · <span class="tag">Medallion Architecture</span> · <span class="tag">ETL/ELT</span> · <span class="tag">dbt</span> · <span class="tag">Databricks</span> · <span class="tag">Delta Lake</span> · <span class="tag">PySpark</span> · <span class="tag">Spark SQL</span> · <span class="tag">Microsoft Fabric</span></p></div>
+          <div><h3>Languages</h3><p><span class="tag">SQL</span> · <span class="tag">DAX</span> · <span class="tag">M</span> · <span class="tag">VBA</span> · <span class="tag">Python (AI-assisted)</span></p></div>
+          <div><h3>Applied AI</h3><p><span class="tag">Microsoft Copilot agents (built for my team and one other business unit)</span> · <span class="tag">AI-assisted data modeling and scripting</span> · <span class="tag">MCP (coursework)</span></p></div>
+          <div><h3>Source systems modeled</h3><p><span class="tag">SAP HANA</span> · <span class="tag">NetSuite</span> · <span class="tag">Salesforce</span> · <span class="tag">FileMaker</span> · <span class="tag">Brightree</span></p></div>
+          <div><h3>Domain</h3><p><span class="tag">Healthcare and Regulatory Reporting (Medicare Advantage, Medicaid, Commercial MLR)</span> · <span class="tag">Manufacturing Quality Analytics</span> · <span class="tag">Supply Chain and Logistics</span></p></div>
+          <div><h3>Tools and collaboration</h3><p><span class="tag">Azure DevOps</span> · <span class="tag">JIRA</span> · <span class="tag">GitHub</span> · <span class="tag">Third-Party Vendor Data Coordination</span> · <span class="tag">Stakeholder Engagement</span></p></div>
+        </div>
+      </section>
+
+      <div>
+        <section class="side-block" id="training" aria-labelledby="training-h">
+          <h2 class="eyebrow" id="training-h">Training</h2>
+          <ul class="side-list">
+            <li><strong>Introduction to Model Context Protocol</strong> and <strong>Model Context Protocol: Advanced Topics</strong>, Anthropic (2026)</li>
+            <li><strong>Python for Data Science, AI &amp; Development</strong>, IBM (2026)</li>
+            <li><strong>Healthcare AI coursework</strong>, LinkedIn Learning: AI for Healthcare, NLP Techniques for Clinical Datasets, Machine Learning Fundamentals for Healthcare (2026)</li>
+            <li><strong>Generative AI and LLM coursework</strong>, LinkedIn Learning: Working with Large Language Models, GPT Foundations (2026)</li>
+            <li><strong>Microsoft Power BI Desktop: Advanced DAX for Data Analysis</strong>, Maven Analytics (2023)</li>
+          </ul>
+        </section>
+
+        <section class="side-block" aria-labelledby="edu-h">
+          <h2 class="eyebrow" id="edu-h">Education</h2>
+          <ul class="side-list">
+            <li><strong>Bachelor of Science, Sociology</strong><br>Kansas State University</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main column -->
+  <main class="main">
+    <section class="summary" id="summary" aria-labelledby="summary-h">
+      <div class="sec-head"><h2 id="summary-h">Summary</h2></div>
+      <p>Senior BI developer with 10+ years building enterprise reporting in healthcare, manufacturing and supply chain. I lead development of the data and semantic models business units rely on, define and measure KPIs with data stewards and stakeholders, and build the dashboards on top, from director and executive views to regulatory compliance reporting. An earlier career in operations and process engineering, including managing a 31-person team, shapes how I turn business needs into data.</p>
+      <ul class="stats" aria-label="Highlights">
+        <li><b>10+</b><span>years in enterprise reporting</span></li>
+        <li><b>600+</b><span>Power BI reports audited at Tactile Medical</span></li>
+        <li><b>70%+</b><span>of those reports retired, leaving 168</span></li>
+        <li><b>12+</b><span>semantic models serving four business units</span></li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="sec-head"><h2 id="projects-h">Selected projects</h2></div>
+      <div class="projects">
+        <article class="project wide">
+          <header>
+            <h3><a href="https://stephenprescott.github.io/projects/data-central/">Data Central</a></h3>
+            <span class="meta">Designer and builder · 2026</span>
+          </header>
+          <ul>
+            <li><b class="lead">One patient record, eight stages:</b> built a public, interactive demo that follows one synthetic patient record at a fictional health system through eight stages of the data lifecycle, from generation to an executive dashboard, at Overview, Standard and Expert depth.</li>
+            <li><b class="lead">Modeled the failure path:</b> not just the happy path. A quality gate, dead-letter queue and de-duplicated alerts hold back a bad batch while production keeps its last good numbers.</li>
+            <li><b class="lead">Cited research, golden-master tests:</b> grounded every page in a cited research map of data lifecycle practice; golden-master tests check each built page against approved records. Maps each component to Databricks, Snowflake and Microsoft Fabric equivalents.</li>
+          </ul>
+          <a class="more" href="https://stephenprescott.github.io/projects/data-central/">View project →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Senior BI Developer (Operational Process Reporting Analytics)</h3>
+          <div class="org">Tactile Medical</div>
+          <div class="where">Minneapolis, MN</div>
+          <div class="dates">04/2023 – 11/2026</div>
+        </div>
+        <ul>
+          <li><b class="lead">Lead new BI development:</b> senior developer among three BI developers on a five-person analytics team; represent BI in analytics strategy discussions with business and IT leadership.</li>
+          <li><b class="lead">12+ semantic models, four business units:</b> lead their development for self-service reporting and custom director and executive dashboards, defining and measuring KPIs with data stewards and business stakeholders.</li>
+          <li><b class="lead">Gold layer for five source systems:</b> took over and built it in SQL Server (8 to 60 tables each), including NetSuite, Salesforce, FileMaker and Brightree, plus part of the silver layer for two, where no one owned the data; also worked with UKG, Motus and NICE CXone data.</li>
+          <li><b class="lead">Ended conflicting numbers across the catalog:</b> audited 600+ Power BI reports, many duplicating the same data with different results, and retired more than 70%, leaving 168. Moving the rest onto single semantic models whose definitions and calculations are owned by business unit data stewards, one report at a time, and built a weekly dashboard tracking audit status.</li>
+          <li><b class="lead">Built Microsoft Copilot agents:</b> on my own initiative, grounded in team SharePoint content; my team and one other business unit use them to ask what is happening on their projects, documents and email.</li>
+          <li><b class="lead">Built C-suite reporting:</b> a real-time order operations display showing where orders were stuck in fulfillment, month-end sales forecasts, and automated nightly PDF distribution.</li>
+          <li><b class="lead">Vendor data integration:</b> built and support a pipeline bringing third-party vendor data into the warehouse.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Data Engineer</h3>
+          <div class="org">Mynd</div>
+          <div class="where">Oakland, CA (Remote)</div>
+          <div class="dates">11/2022 – 01/2023</div>
+        </div>
+        <ul>
+          <li><b class="lead">Self-service analytics in Sigma:</b> stood up pre-built dbt models in Sigma Computing, supplying the data behind the dashboards leadership used for product and revenue reporting.</li>
+          <li><b class="lead">Helped restructure dbt models:</b> created readable tables from the bronze layer and a repeatable pattern for cleaning data.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Senior Data Consultant</h3>
+          <div class="org">Bright Health</div>
+          <div class="where">Minneapolis–Saint Paul, MN (Remote)</div>
+          <div class="dates">12/2019 – 01/2023</div>
+        </div>
+        <ul>
+          <li><b class="lead">Regulatory compliance reporting:</b> built it from the ground up for a startup health plan. Worked with the compliance manager to define what regulators required, located the source data, and built the models and reports for Commercial MLR, Medicare Advantage (Part C) and Prescription Drug Plans (Part D), and Medicaid Managed Care (MCAS and quality).</li>
+          <li><b class="lead">Developed data models and ETL:</b> in Databricks and Delta Lake (PySpark, Spark SQL), turning raw data from across the company's systems into report-ready compliance datasets for multiple markets.</li>
+          <li><b class="lead">Maintained the compliance models:</b> updated them ahead of each reporting cycle as regulatory requirements changed.</li>
+          <li><b class="lead">Databricks cluster performance:</b> worked with data engineering to resolve recurring cluster performance problems and set up dedicated compute; helped engineering extract data from parquet files.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Quality Analytics Consultant</h3>
+          <div class="org">Caterpillar Inc.</div>
+          <div class="where">Contract, via The Vision Companies · Minneapolis–Saint Paul, MN (Onsite)</div>
+          <div class="dates">01/2018 – 12/2019</div>
+        </div>
+        <ul>
+          <li><b class="lead">Analytics for Quality Control:</b> hired as a contractor to build them. After managers in other departments saw the results, they asked to be brought on, and the work expanded to Manufacturing and Assembly, Shipping and Receiving, and Inventory Management.</li>
+          <li><b class="lead">Rebuilt 48+ established KPIs:</b> on new tools to Caterpillar's corporate standard formulas, replacing figures kept in individual Excel files. Found that most were calculated incorrectly because the plant lacked key data, and built a process that traced every KPI back to its data origin, so plant decisions rested on validated numbers.</li>
+          <li><b class="lead">SAP HANA access and data models:</b> worked with Caterpillar's corporate data team in Peoria to get the facility access to SAP HANA data, then built the data models that started the facility's BI build-out on HANA.</li>
+          <li><b class="lead">Tableau and Power BI dashboards:</b> replaced manual Excel reporting with dashboards tracking defect metrics (DPMO, DPM) and operational performance across the facility.</li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Logistics &amp; Analytics Contractor</h3>
+          <div class="org">Delta Air Lines</div>
+          <div class="where">Contract · Minneapolis–Saint Paul, MN (Onsite)</div>
+          <div class="dates">06/2016 – 12/2017</div>
+        </div>
+        <ul>
+          <li><b class="lead">40,000 sq ft parts warehouse layout:</b> brought on for operations expertise to design the floor layout of a new on-site parts warehouse at Delta's second-largest maintenance hub: rack placement, slotting, bin locations, and pick process.</li>
+          <li><b class="lead">Fully stocked at launch:</b> forecast stocking needs from historical parts usage, and set up the kanban replenishment system for the 3,200-SKU ground maintenance supermarket that kept parts in stock after go-live.</li>
+          <li><b class="lead">Dangerous goods tracking tool:</b> built a VBA tool to track all dangerous goods shipments in and out, including the shipper and record details required under FAA regulations, replacing the manual tracking and reporting the records owner did by hand.</li>
+          <li><b class="lead">Reporting beyond the original scope:</b> automated monthly management reports on turnover, employee hours, ship rates, and shipping and receiving turnaround, loading visuals directly into PowerPoint so managers only had to add commentary.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="earlier" aria-labelledby="earlier-h">
+      <div class="sec-head"><h2 id="earlier-h">Earlier career</h2></div>
+      <ul class="earlier">
+        <li>
+          <h3>Materials &amp; Logistics Supervisor</h3>
+          <span class="dates">04/2015 – 10/2015</span>
+          <span class="org">Kalmar Solutions, Ottawa, KS</span>
+          <p><b class="lead">Supervised 31 direct reports:</b> a union manufacturing operation; responsible for department metrics, budget, OSHA compliance and standard work practices. Implemented a new inventory program and a Lean transition built on Kaizen events.</p>
+        </li>
+        <li>
+          <h3>Warehouse &amp; Inventory Manager</h3>
+          <span class="dates">07/2014 – 04/2015</span>
+          <span class="org">Smart Warehousing, Lenexa, KS</span>
+          <p><b class="lead">Inventory for 1,800 customers:</b> oversaw it across 20+ U.S. warehouse facilities; traveled the country as interim manager, leading teams of 2 to 20 employees at individual sites. Implemented root cause corrective action, process planning and quality controls, and led change management across multiple facilities.</p>
+        </li>
+        <li>
+          <h3>Ocean Freight Logistics Manager</h3>
+          <span class="dates">06/2013 – 06/2014</span>
+          <span class="org">Valley Forge Fabrics, Fort Lauderdale, FL</span>
+          <p><b class="lead">Global shipping strategy:</b> mapped the current state of inventory and logistics for ocean and domestic freight from departmental data, and implemented a new strategy built on available technology.</p>
+        </li>
+        <li>
+          <h3>Process Engineer</h3>
+          <span class="dates">08/2011 – 02/2013</span>
+          <span class="org">Caterpillar Inc., Joliet, IL</span>
+          <p><b class="lead">30,000-part warehouse restructuring:</b> designed and implemented it around a centralized inventory system, using Lean principles and SAP warehousing technology. Implemented SOPs for cellular assembly design, an inventory record accuracy system, cycle counting and root-cause analysis.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Stephen Groff · Minneapolis–Saint Paul</span>
+    <nav aria-label="Footer">
+      <a href="https://www.linkedin.com/in/groffstephen">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Highlight the current section in the sidebar "Jump to" index.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.jump a'));
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[e.target.id]; if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  ['summary', 'projects', 'experience', 'earlier'].forEach(function (id) {
+    var el = document.getElementById(id); if (el) io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

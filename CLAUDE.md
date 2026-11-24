@@ -1,19 +1,21 @@
-# <Project name>
+# Résumé page
 
-<One sentence: what this project is and who it is for.>
+Stephen Groff's résumé as one public web page plus a PDF, for recruiters and hiring managers.
 
 ## Rules
-- <Stack or tooling, e.g. "Plain HTML/CSS/JS, no build step.">
-- <Constraints, e.g. "Must work on a phone and in dark mode.">
-- Never commit secrets, tokens or personal data.
+- Plain HTML/CSS in `index.html`, no build step, no external requests (no web fonts, CDNs or trackers).
+- Must work on a phone and print to a clean PDF of 3 pages or fewer.
+- Content only from Stephen's base résumé and approved project wording. Never invent or overstate. Every bullet opens with one bold lead-in; nothing else bold in bullets.
+- Never on this page: Steppenwolf, Jobscan, anything about why Stephen left Tactile.
+- Public repo: never commit secrets, private job-search material or anything from `Job Search\tactile-records`.
 
 ## Commands
-- Run: `<command>`
-- Test: `<command>`
+- Run: `python -m http.server 8111 --directory .` then open http://localhost:8111/
+- PDF: `chrome --headless=new --no-pdf-header-footer --print-to-pdf=stephen-groff-resume.pdf http://localhost:8111/`
 
 ## Conventions
 - Commits: short imperative subject. Keep LF line endings.
 - Ask before deleting files or changing the repo's settings.
 
 ## Known gaps
-- <Anything unfinished or unverified, so Claude does not guess.>
+- No link to the landing page yet; Stephen will add it once that page is built.
