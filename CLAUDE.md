@@ -19,3 +19,6 @@ Stephen Groff's résumé as one public web page plus a PDF, for recruiters and h
 
 ## Known gaps
 - No link to the landing page yet; Stephen will add it once that page is built.
+
+## Humanize before anything leaves
+Before any text from this project is sent, posted, published or handed over as a finished deliverable, run it through the `humanizer` skill. Text that has not been humanized does not get sent or published. Leave code, data and quotes unchanged; this project's other writing rules still apply after humanizing.
